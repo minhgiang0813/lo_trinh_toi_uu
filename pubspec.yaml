@@ -1,6 +1,6 @@
 name: lo_trinh_toi_uu
-description: "A new Flutter project."
-publish_to: 'none'
+description: "App lộ trình tối ưu."
+publish_to: "none"
 version: 0.1.0
 
 environment:
@@ -9,6 +9,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  gap: ^3.0.1
+  http: ^1.2.2
+  logger: ^2.6.1
 
 dev_dependencies:
   flutter_test:
