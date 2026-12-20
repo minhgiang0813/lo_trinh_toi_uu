@@ -64,7 +64,8 @@ test/google_maps_link_test.dart
 
 - Không ghi key vào code Dart hay commit lên git.
 - Chạy: copy `env.example.json` thành `env.json` (đã có trong `.gitignore`), rồi `flutter run --dart-define-from-file=env.json`.
-- `android/app/src/main/AndroidManifest.xml` đang chứa key thật cho Maps SDK. Không commit file này lên repo công khai.
+- Android: key Maps SDK đặt trong `android/local.properties` (đã gitignore) dạng `MAPS_API_KEY=AIza...`; `app/build.gradle.kts` đưa vào manifest qua `manifestPlaceholders`, `AndroidManifest.xml` chỉ có `${MAPS_API_KEY}` nên commit được. Máy mới phải tự thêm dòng này vào `local.properties`.
+- Repo GitHub đang công khai. Key cũ từng nằm trong manifest ở commit `d199b35` (đã lộ): cần xóa/tạo lại key đó trên Google Cloud Console.
 
 ## Lệnh thường dùng
 

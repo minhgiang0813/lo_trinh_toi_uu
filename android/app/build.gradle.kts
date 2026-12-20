@@ -1,3 +1,12 @@
+import java.util.Properties
+
+// Đọc key Maps SDK từ android/local.properties (file này không commit lên git):
+//   MAPS_API_KEY=AIza...
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -28,6 +37,9 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Điền vào ${MAPS_API_KEY} trong AndroidManifest.xml.
+        manifestPlaceholders["MAPS_API_KEY"] =
+            localProperties.getProperty("MAPS_API_KEY") ?: ""
     }
 
     buildTypes {
