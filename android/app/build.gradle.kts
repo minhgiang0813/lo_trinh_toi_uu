@@ -7,6 +7,13 @@ val localProperties = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }
 
+// Khóa ký bản release: android/key.properties + android/app/upload-keystore.jks
+// (cả hai không commit). Mất khóa thì không thể phát hành bản cập nhật cài đè.
+val keyProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -24,8 +31,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.lo_trinh_toi_uu"
+        // Mã định danh app. Không đổi nữa sau khi đã phát hành: đổi là thành app khác.
+        applicationId = "com.lotrinhtoiuu.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -37,11 +44,29 @@ android {
             localProperties.getProperty("MAPS_API_KEY") ?: ""
     }
 
+    // Lint (AGP 9.3) bị crash khi phân tích google_maps_flutter_android lúc build
+    // release ("Unexpected failure during lint analysis of Convert.java").
+    // Tắt bước lint tự động của bản release; không ảnh hưởng nội dung APK.
+    lint {
+        checkReleaseBuilds = false
+    }
+
+    signingConfigs {
+        if (keyProperties.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = file(keyProperties.getProperty("storeFile"))
+                storePassword = keyProperties.getProperty("storePassword")
+                keyAlias = keyProperties.getProperty("keyAlias")
+                keyPassword = keyProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Có key.properties thì ký bằng khóa release, không thì tạm dùng khóa debug.
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 }

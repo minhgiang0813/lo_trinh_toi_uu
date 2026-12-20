@@ -1,11 +1,11 @@
 {
-    "name": "lo_trinh_toi_uu",
-    "short_name": "lo_trinh_toi_uu",
+    "name": "Lộ trình tối ưu",
+    "short_name": "Lộ trình",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F766E",
+    "theme_color": "#0F766E",
+    "description": "Sắp xếp các điểm dừng theo thời gian di chuyển nhanh nhất.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -83,3 +83,13 @@ flutter run -d chrome --dart-define-from-file=env.json
 - Chạy web cần `flutter config --enable-web` (đã bật trên máy này). Dùng `--web-port=5000` để cổng cố định, tiện giới hạn key theo `http://localhost:5000/*`.
 - Bản đồ trên web cần bật **Maps JavaScript API** cho key. Key không ghi vào `web/index.html`; `maps_loader_web.dart` chèn script lúc mở trang kết quả.
 - Android build: Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20, Java 17 (theo template Flutter 3.50). `android/gradle.properties` có `kotlin.incremental=false` vì project ở ổ D: còn pub cache ở ổ C: làm Kotlin lỗi "Could not close incremental caches". Đã build được `flutter build apk --debug` (2026-12-20); chưa chạy thử trên máy/emulator Android.
+
+## Phát hành APK (gửi người thân)
+
+- App id `com.lotrinhtoiuu.app`, tên hiển thị "Lộ trình tối ưu". Không đổi app id nữa (đổi là thành app khác, không cập nhật đè được).
+- Mỗi lần phát hành: tăng `version` trong pubspec (cả số sau dấu `+`), rồi `flutter build apk --release --dart-define-from-file=env.json`, chép `build/app/outputs/flutter-apk/app-release.apk` thành `dist/LoTrinhToiUu-<version>.apk` (`dist/` đã gitignore).
+- Ký bằng `android/app/upload-keystore.jks` + mật khẩu trong `android/key.properties` (không commit). Phải sao lưu cả hai: mất là không phát hành được bản cập nhật cài đè. SHA-1 khóa release: `12:30:63:84:3E:2E:50:BF:BD:00:F9:8F:AB:A5:3E:3C:5E:02:CD:47`.
+- `lint { checkReleaseBuilds = false }` trong app/build.gradle.kts vì lint AGP 9.3 crash khi phân tích google_maps_flutter_android.
+- APK chứa key Places/Routes (từ env.json) và key Maps SDK: ai có file APK đều trích được. Giới hạn key theo API và đặt hạn mức trên Cloud Console.
+- Máy Xiaomi của chủ dự án không cài qua USB được (chưa bật "Cài đặt qua USB"): `adb push` APK vào `/sdcard/Download` rồi cài tay. Trong Git Bash phải `export MSYS_NO_PATHCONV=1` trước lệnh adb có đường dẫn `/sdcard/...`.
+- Biểu tượng: sửa `assets/icon/*.svg`, xuất lại PNG 1024 (icon.png, icon_foreground.png trong vùng an toàn 61% ở giữa, icon_background.png), rồi `dart run flutter_launcher_icons`.
