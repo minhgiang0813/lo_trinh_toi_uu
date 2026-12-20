@@ -3,13 +3,13 @@ import 'package:lo_trinh_toi_uu/src/models/route_point.dart';
 import 'package:lo_trinh_toi_uu/src/providers/trip_provider.dart';
 
 RoutePoint _p(String id) => RoutePoint(
-      id: id,
-      placeId: 'place_$id',
-      name: 'Điểm $id',
-      address: 'Địa chỉ $id',
-      latitude: 10,
-      longitude: 106,
-    );
+  id: id,
+  placeId: 'place_$id',
+  name: 'Điểm $id',
+  address: 'Địa chỉ $id',
+  latitude: 10,
+  longitude: 106,
+);
 
 void main() {
   test('isReady cần điểm đầu, điểm cuối và ít nhất 1 điểm dừng', () {
@@ -22,14 +22,16 @@ void main() {
     expect(t.isReady, isTrue);
   });
 
-  test('reorderStop theo quy ước ReorderableListView', () {
+  test('moveStop dùng vị trí đích cuối cùng (onReorderItem)', () {
     final t = TripProvider()
       ..addStop(_p('1'))
       ..addStop(_p('2'))
       ..addStop(_p('3'));
-    t.reorderStop(0, 3); // kéo điểm 1 xuống cuối
+    t.moveStop(0, 2); // kéo điểm 1 xuống cuối
     expect(t.stops.map((e) => e.id), ['2', '3', '1']);
-    t.reorderStop(2, 0); // kéo về đầu
+    t.moveStop(2, 0); // kéo về đầu
+    expect(t.stops.map((e) => e.id), ['1', '2', '3']);
+    t.moveStop(1, 1); // thả lại chỗ cũ
     expect(t.stops.map((e) => e.id), ['1', '2', '3']);
   });
 

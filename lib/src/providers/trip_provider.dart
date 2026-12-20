@@ -62,11 +62,20 @@ class TripProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Dùng cho ReorderableListView (newIndex theo quy ước của Flutter).
-  void reorderStop(int oldIndex, int newIndex) {
-    if (newIndex > oldIndex) newIndex -= 1;
-    final item = _stops.removeAt(oldIndex);
-    _stops.insert(newIndex, item);
+  /// Chuyển điểm dừng từ vị trí [from] sang vị trí cuối cùng [to]
+  /// (đúng quy ước `onReorderItem` của ReorderableListView).
+  void moveStop(int from, int to) {
+    if (from == to) return;
+    final item = _stops.removeAt(from);
+    _stops.insert(to, item);
+    notifyListeners();
+  }
+
+  /// Thay toàn bộ danh sách điểm dừng (ví dụ: áp dụng thứ tự tối ưu).
+  void setStops(List<RoutePoint> stops) {
+    _stops
+      ..clear()
+      ..addAll(stops.take(AppConfig.maxStops));
     notifyListeners();
   }
 

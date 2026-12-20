@@ -6,8 +6,9 @@
 class AppConfig {
   AppConfig._();
 
-  static const String googleApiKey =
-      String.fromEnvironment('GOOGLE_MAPS_API_KEY');
+  static const String googleApiKey = String.fromEnvironment(
+    'GOOGLE_MAPS_API_KEY',
+  );
 
   static bool get hasApiKey => googleApiKey.isNotEmpty;
 

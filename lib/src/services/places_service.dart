@@ -21,8 +21,8 @@ class PlacesException implements Exception {
 /// các lần gõ gợi ý + 1 lần lấy chi tiết được Google tính phí như 1 phiên.
 class PlacesService {
   PlacesService({http.Client? client, String? apiKey})
-      : _client = client ?? http.Client(),
-        _apiKey = apiKey ?? AppConfig.googleApiKey;
+    : _client = client ?? http.Client(),
+      _apiKey = apiKey ?? AppConfig.googleApiKey;
 
   final http.Client _client;
   final String _apiKey;
@@ -41,10 +41,10 @@ class PlacesService {
   }
 
   Map<String, String> _headers({String? fieldMask}) => {
-        'Content-Type': 'application/json',
-        'X-Goog-Api-Key': _apiKey,
-        if (fieldMask != null) 'X-Goog-FieldMask': fieldMask,
-      };
+    'Content-Type': 'application/json',
+    'X-Goog-Api-Key': _apiKey,
+    if (fieldMask != null) 'X-Goog-FieldMask': fieldMask,
+  };
 
   void _ensureKey() {
     if (_apiKey.isEmpty) {
@@ -81,16 +81,17 @@ class PlacesService {
         .map((s) => (s as Map<String, dynamic>)['placePrediction'])
         .whereType<Map<String, dynamic>>()
         .map((p) {
-      final fmt = p['structuredFormat'] as Map<String, dynamic>?;
-      final main = (fmt?['mainText'] as Map?)?['text'] as String?;
-      final secondary = (fmt?['secondaryText'] as Map?)?['text'] as String?;
-      final full = (p['text'] as Map?)?['text'] as String? ?? '';
-      return PlaceSuggestion(
-        placeId: p['placeId'] as String,
-        mainText: main ?? full,
-        secondaryText: secondary ?? '',
-      );
-    }).toList();
+          final fmt = p['structuredFormat'] as Map<String, dynamic>?;
+          final main = (fmt?['mainText'] as Map?)?['text'] as String?;
+          final secondary = (fmt?['secondaryText'] as Map?)?['text'] as String?;
+          final full = (p['text'] as Map?)?['text'] as String? ?? '';
+          return PlaceSuggestion(
+            placeId: p['placeId'] as String,
+            mainText: main ?? full,
+            secondaryText: secondary ?? '',
+          );
+        })
+        .toList();
   }
 
   /// Lấy tọa độ và địa chỉ đầy đủ của một địa điểm.
@@ -99,11 +100,13 @@ class PlacesService {
     required String sessionToken,
   }) async {
     _ensureKey();
-    final uri = Uri.parse('$_base/places/$placeId').replace(queryParameters: {
-      'sessionToken': sessionToken,
-      'languageCode': AppConfig.languageCode,
-      'regionCode': AppConfig.regionCode,
-    });
+    final uri = Uri.parse('$_base/places/$placeId').replace(
+      queryParameters: {
+        'sessionToken': sessionToken,
+        'languageCode': AppConfig.languageCode,
+        'regionCode': AppConfig.regionCode,
+      },
+    );
     final res = await _client.get(
       uri,
       headers: _headers(fieldMask: 'id,displayName,formattedAddress,location'),

@@ -20,20 +20,20 @@ class RoutePoint {
   final double longitude;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'placeId': placeId,
-        'name': name,
-        'address': address,
-        'latitude': latitude,
-        'longitude': longitude,
-      };
+    'id': id,
+    'placeId': placeId,
+    'name': name,
+    'address': address,
+    'latitude': latitude,
+    'longitude': longitude,
+  };
 
   factory RoutePoint.fromJson(Map<String, dynamic> json) => RoutePoint(
-        id: json['id'] as String,
-        placeId: json['placeId'] as String,
-        name: json['name'] as String,
-        address: json['address'] as String,
-        latitude: (json['latitude'] as num).toDouble(),
-        longitude: (json['longitude'] as num).toDouble(),
-      );
+    id: json['id'] as String,
+    placeId: json['placeId'] as String,
+    name: json['name'] as String,
+    address: json['address'] as String,
+    latitude: (json['latitude'] as num).toDouble(),
+    longitude: (json['longitude'] as num).toDouble(),
+  );
 }

@@ -13,8 +13,8 @@ App Flutter: nhập nhiều địa chỉ, giữ cố định điểm đầu và 
 ## Kế hoạch 4 bước
 
 1. **Xong:** Màn hình nhập điểm đầu, điểm cuối, điểm dừng (thêm, sửa, xóa, kéo thả, tối đa 25 điểm). Gợi ý địa chỉ bằng Places API (New).
-2. **Tiếp theo:** Tính lộ trình bằng Google Routes API `computeRoutes` với `optimizeWaypointOrder: true`, `travelMode: DRIVE`, `routingPreference: TRAFFIC_AWARE`. Hiển thị thứ tự mới, thời gian và quãng đường từng chặng. Nối vào nút "Tính lộ trình tối ưu" (hiện chỉ hiện SnackBar) trong `trip_editor_screen.dart`.
-3. Vẽ lộ trình lên bản đồ (`google_maps_flutter`), đánh số các điểm, nút "Mở trong Google Maps" để dẫn đường.
+2. **Xong:** Tính lộ trình bằng Google Routes API `computeRoutes` với `optimizeWaypointOrder: true`, `travelMode: DRIVE`, `routingPreference: TRAFFIC_AWARE`. Hiển thị thứ tự mới, thời gian và quãng đường từng chặng. Nút "Tính lộ trình tối ưu" mở `RouteResultScreen`, có nút áp dụng thứ tự mới vào danh sách.
+3. **Đang làm:** Đã vẽ lộ trình lên bản đồ ở `RouteResultScreen` (`google_maps_flutter`, giải mã `OptimizedRoute.encodedPolyline`, marker đánh số: Đ = xuất phát, C = kết thúc). Nút dưới cùng trang kết quả mở Google Maps theo thứ tự mới (`utils/google_maps_link.dart`, `url_launcher`; quá 9 điểm dừng thì chia nhiều liên kết) và áp dụng thứ tự vào danh sách. Còn lại: cấu hình key Maps SDK cho iOS (`AppDelegate`), thay key mới vào AndroidManifest.
 4. Lưu chuyến đi trên máy, xử lý lỗi (mất mạng, không tìm thấy địa chỉ), giới hạn API key theo app và tên miền web.
 
 ## Cấu trúc code
@@ -24,15 +24,30 @@ lib/
   main.dart
   src/
     app.dart                         MaterialApp, giữ TripProvider
+    theme/app_theme.dart             AppColors (màu chung cho danh sách và marker) + ThemeData tối giản
     configs/app_config.dart          API key (dart-define), ngôn ngữ, maxStops = 25
     models/route_point.dart          Một địa điểm: placeId, tên, địa chỉ, lat/lng
     models/place_suggestion.dart     Gợi ý từ Autocomplete
+    models/optimized_route.dart      Kết quả Routes API: thứ tự điểm, chặng, tổng, polyline
     providers/trip_provider.dart     ChangeNotifier: start, end, stops
     services/places_service.dart     REST tới places.googleapis.com/v1 (autocomplete, place details, session token)
+    services/routes_service.dart     REST tới routes.googleapis.com computeRoutes (tối ưu thứ tự điểm dừng)
+    utils/format.dart                Định dạng thời gian, quãng đường
+    utils/polyline.dart              Giải mã encoded polyline
+    utils/marker_icons.dart          Vẽ icon marker tròn có số
+    utils/google_maps_link.dart      Tạo liên kết Google Maps (giữ thứ tự, chia đoạn ≤ 9 điểm dừng)
     screens/trip_editor_screen.dart  Màn hình chính
     screens/place_search_screen.dart Màn hình tìm địa chỉ, trả về RoutePoint
-    widgets/point_tile.dart          Ô hiển thị một điểm
+    screens/route_result_screen.dart Kết quả: thứ tự mới, thời gian/quãng đường từng chặng
+    widgets/point_tile.dart          Thẻ một điểm dừng (số, tên, địa chỉ, xóa, tay kéo)
+    widgets/endpoints_card.dart      Thẻ gộp điểm xuất phát/kết thúc + nút đổi chỗ
+    widgets/route_badges.dart        Ký hiệu xuất phát/điểm dừng/kết thúc, đường chấm nối
+    widgets/route_map.dart           Bản đồ: đường đi + marker đánh số, nút xem toàn bộ
+    web/maps_loader*.dart            Bản web: chèn script Maps JavaScript API với key từ dart-define (import có điều kiện)
 test/trip_provider_test.dart
+test/routes_service_test.dart
+test/polyline_test.dart
+test/google_maps_link_test.dart
 ```
 
 ## Quy ước
@@ -40,6 +55,9 @@ test/trip_provider_test.dart
 - Quản lý trạng thái: `ChangeNotifier` + `ListenableBuilder`, không dùng gói `provider`.
 - Gọi Google qua REST bằng gói `http`, header `X-Goog-Api-Key` và `X-Goog-FieldMask`. Chỉ xin đúng các trường cần dùng để giảm chi phí.
 - Văn bản giao diện bằng tiếng Việt.
+- Import Material bằng `package:material_ui/material_ui.dart` (gói `material_ui`), không dùng `package:flutter/material.dart` (deprecated từ Flutter 3.47). Không trộn hai loại import: các lớp như `TextTheme`, `ThemeData` của hai thư viện là khác kiểu.
+- Giao diện: tối giản, nền `AppColors.background`, thẻ trắng viền mảnh (không đổ bóng), một màu nhấn `AppColors.primary`. Dùng màu/ký hiệu trong `theme/app_theme.dart` và `widgets/route_badges.dart`, không đặt màu cứng trong màn hình. Nội dung màn hình chính giới hạn rộng 640 cho web.
+- Font Be Vietnam Pro đóng gói trong `assets/fonts` (400/500/600/700, khai báo ở pubspec). Không dùng gói `google_fonts`: nó đăng ký mỗi độ đậm thành một họ font riêng nên `copyWith(fontWeight: ...)` ra chữ đậm giả; bản 9 còn dùng `material_ui`, không khớp kiểu với `flutter/material`.
 - Lớp service mới đặt trong `lib/src/services/`, nhận `http.Client` qua constructor để dễ test.
 
 ## API key
@@ -60,4 +78,6 @@ flutter run -d chrome --dart-define-from-file=env.json
 
 ## Cần kiểm tra
 
-- Bản web: chưa xác nhận Places API (New) và Routes API gọi trực tiếp từ trình duyệt có bị lỗi CORS không. Nếu có, cần một proxy nhỏ hoặc dùng Maps JavaScript API cho web.
+- Bản web: đã kiểm tra (2026-12-20) preflight CORS của places.googleapis.com và routes.googleapis.com đều trả về `Access-Control-Allow-Origin` cho localhost, cho phép header `x-goog-api-key`, `x-goog-fieldmask`. Không cần proxy. Nếu web báo lỗi 403 thì nhiều khả năng key đang bị giới hạn chỉ cho app Android: cần thêm giới hạn theo tên miền (HTTP referrer) hoặc dùng key riêng cho web.
+- Chạy web cần `flutter config --enable-web` (đã bật trên máy này). Dùng `--web-port=5000` để cổng cố định, tiện giới hạn key theo `http://localhost:5000/*`.
+- Bản đồ trên web cần bật **Maps JavaScript API** cho key. Key không ghi vào `web/index.html`; `maps_loader_web.dart` chèn script lúc mở trang kết quả.
