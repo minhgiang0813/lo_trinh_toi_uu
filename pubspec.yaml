@@ -1,7 +1,7 @@
 name: lo_trinh_toi_uu
 description: "App lộ trình tối ưu."
 publish_to: "none"
-version: 1.1.0+2
+version: 1.1.1+3
 
 environment:
   sdk: ^3.9.0
@@ -28,7 +28,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/icon/icon.png # hiển thị trong mục "Giới thiệu"
+    - assets/icon/icon.png # hiển thị ở màn hình chào và mục "Giới thiệu"
   fonts:
     # Be Vietnam Pro (SIL Open Font License, xem assets/fonts/OFL.txt)
     - family: BeVietnamPro

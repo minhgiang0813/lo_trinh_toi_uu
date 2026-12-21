@@ -39,6 +39,7 @@ lib/
     utils/polyline.dart              Giải mã encoded polyline
     utils/marker_icons.dart          Vẽ icon marker tròn có số
     utils/google_maps_link.dart      Tạo liên kết Google Maps (giữ thứ tự, chia đoạn ≤ 9 điểm dừng)
+    screens/splash_screen.dart       Màn hình chào 1 giây: logo, tên app, tác giả, phiên bản
     screens/trip_editor_screen.dart  Màn hình chính
     screens/place_search_screen.dart Màn hình tìm địa chỉ, trả về RoutePoint
     screens/route_result_screen.dart Kết quả: thứ tự mới, thời gian/quãng đường từng chặng
@@ -52,6 +53,7 @@ test/trip_provider_test.dart
 test/routes_service_test.dart
 test/polyline_test.dart
 test/google_maps_link_test.dart
+test/splash_screen_test.dart
 test/app_config_test.dart        AppConfig.appVersion phải khớp version trong pubspec
 ```
 

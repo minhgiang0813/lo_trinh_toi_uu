@@ -32,8 +32,29 @@
 
   <title>Lộ trình tối ưu</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Logo chờ trong lúc tải Flutter. Màu nền, kích thước và vị trí khớp với
+       lib/src/screens/splash_screen.dart để chuyển tiếp không bị giật. -->
+  <style>
+    body { margin: 0; background: #F5F6F8; }
+    #loading-logo {
+      position: fixed;
+      top: calc(50% - 102px);
+      left: calc(50% - 56px);
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+    }
+  </style>
 </head>
 <body>
+  <img id="loading-logo" src="icons/Icon-192.png" alt="Đang tải Lộ trình tối ưu">
+  <script>
+    // Flutter phát sự kiện này khi vẽ xong khung hình đầu tiên.
+    window.addEventListener('flutter-first-frame', function () {
+      document.getElementById('loading-logo').remove();
+    }, { once: true });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

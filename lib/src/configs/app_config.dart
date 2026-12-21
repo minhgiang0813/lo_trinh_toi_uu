@@ -50,7 +50,7 @@ class AppConfig {
 
   /// Phiên bản hiển thị: cập nhật cùng `version` trong pubspec.yaml
   /// mỗi lần phát hành.
-  static const String appVersion = '1.1.0';
+  static const String appVersion = '1.1.1';
 
   static const String authorName = 'Minh Giang';
   static const String authorEmail = 'minhgiang0813@gmail.com';

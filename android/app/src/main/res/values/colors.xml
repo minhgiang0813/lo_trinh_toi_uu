@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Khớp AppColors.background để không nháy màu khi vào màn hình chào -->
+    <color name="splash_background">#F5F6F8</color>
+</resources>

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'providers/trip_provider.dart';
+import 'screens/splash_screen.dart';
 import 'screens/trip_editor_screen.dart';
 import 'theme/app_theme.dart';
 
@@ -26,7 +27,7 @@ class _MainAppState extends State<MainApp> {
       title: 'Lộ trình tối ưu',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
-      home: TripEditorScreen(trip: _trip),
+      home: SplashScreen(nextBuilder: (_) => TripEditorScreen(trip: _trip)),
     );
   }
 }
