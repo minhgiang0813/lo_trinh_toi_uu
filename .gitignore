@@ -48,5 +48,9 @@ app.*.map.json
 env.json
 env.web.json
 
+# Cấu hình Firebase (chứa API key)
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist
+
 # File APK/bản phát hành để gửi đi
 /dist/

@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../models/optimized_route.dart';
 import '../models/route_point.dart';
+import '../services/analytics_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/format.dart';
 import '../utils/google_maps_link.dart';
@@ -133,6 +134,9 @@ class RouteResultScreen extends StatelessWidget {
   /// Mở Google Maps theo đúng thứ tự mới, rồi quay về màn hình chính và
   /// áp dụng thứ tự đó vào danh sách.
   Future<void> _applyAndOpenMaps(BuildContext context) async {
+    AnalyticsService.instance.googleMapsOpened(
+      stopCount: route.orderedStops.length,
+    );
     final nav = Navigator.of(context);
     final parts = googleMapsLinks(route.points);
     if (parts.length == 1) {

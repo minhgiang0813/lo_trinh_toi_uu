@@ -34,6 +34,7 @@ lib/
     providers/trip_provider.dart     ChangeNotifier: start, end, stops
     services/places_service.dart     REST tới places.googleapis.com/v1 (autocomplete, place details, session token)
     services/routes_service.dart     REST tới routes.googleapis.com computeRoutes (tối ưu thứ tự điểm dừng)
+    services/analytics_service.dart  Firebase Analytics: đếm người dùng và lượt sử dụng (không làm gì nếu chưa cấu hình)
     utils/format.dart                Định dạng thời gian, quãng đường
     utils/polyline.dart              Giải mã encoded polyline
     utils/marker_icons.dart          Vẽ icon marker tròn có số
@@ -70,6 +71,15 @@ test/app_config_test.dart        AppConfig.appVersion phải khớp version tron
 - Chạy: copy `env.example.json` thành `env.json` (đã có trong `.gitignore`), rồi `flutter run --dart-define-from-file=env.json`.
 - Android: key Maps SDK đặt trong `android/local.properties` (đã gitignore) dạng `MAPS_API_KEY=AIza...`; `app/build.gradle.kts` đưa vào manifest qua `manifestPlaceholders`, `AndroidManifest.xml` chỉ có `${MAPS_API_KEY}` nên commit được. Máy mới phải tự thêm dòng này vào `local.properties`.
 - Repo GitHub đang công khai. Key cũ từng nằm trong manifest ở commit `d199b35` (đã lộ): cần xóa/tạo lại key đó trên Google Cloud Console.
+
+## Thống kê người dùng (Firebase Analytics)
+
+- Dự án Firebase: `lo-trinh-toi-uu`, đã đăng ký app Android và web. Máy mới lấy lại cấu hình bằng `npx -y firebase-tools apps:sdkconfig ANDROID` (hoặc `WEB`) `--project lo-trinh-toi-uu`.
+- Firebase tự đếm người dùng, người dùng mới, phiên. App gửi thêm `route_optimized` và `google_maps_opened`, chỉ kèm `stop_count`. Không gửi tên địa điểm, địa chỉ, tọa độ.
+- Chỉ ghi nhận ở bản release (debug/profile tắt trong `AnalyticsService` và manifest tương ứng).
+- Android: cần `android/app/google-services.json` (app `com.lotrinhtoiuu.app`, đã gitignore). Thiếu file thì vẫn build được nhưng không thống kê: kiểm tra file này trước khi phát hành APK.
+- Web: các biến `FIREBASE_*` trong `env.web.json` (mẫu ở `env.example.json`).
+- iOS: chưa cấu hình (cần `GoogleService-Info.plist`, đổi bundle id khỏi `com.example`, kiểm tra iOS tối thiểu mà Firebase yêu cầu; project đang để 13.0).
 
 ## Lệnh thường dùng
 

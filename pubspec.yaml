@@ -1,12 +1,14 @@
 name: lo_trinh_toi_uu
 description: "App lộ trình tối ưu."
 publish_to: "none"
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.9.0
 
 dependencies:
+  firebase_analytics: ^13.2.0
+  firebase_core: ^5.3.0
   flutter:
     sdk: flutter
   gap: ^3.0.1

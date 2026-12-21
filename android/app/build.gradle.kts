@@ -20,6 +20,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase: chỉ bật khi có google-services.json (tải từ Firebase Console, không
+// commit). Thiếu file thì vẫn build được, chỉ là không thống kê lượt sử dụng.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+} else {
+    logger.warn("Thiếu android/app/google-services.json: bản build này không có Firebase Analytics.")
+}
+
 android {
     namespace = "com.example.lo_trinh_toi_uu"
     compileSdk = flutter.compileSdkVersion

@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import '../configs/app_config.dart';
 import '../models/route_point.dart';
 import '../providers/trip_provider.dart';
+import '../services/analytics_service.dart';
 import '../services/routes_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/about_sheet.dart';
@@ -374,6 +375,7 @@ class _ComputeRouteButtonState extends State<_ComputeRouteButton> {
         end: end,
         stops: stops,
       );
+      AnalyticsService.instance.routeOptimized(stopCount: stops.length);
       if (!mounted) return;
       setState(() => _loading = false);
       final apply = await RouteResultScreen.open(context, route);

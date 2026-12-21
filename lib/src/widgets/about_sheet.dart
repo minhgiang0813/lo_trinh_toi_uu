@@ -120,7 +120,9 @@ class AboutSheet extends StatelessWidget {
             ),
             const Gap(12),
             Text(
-              'Dữ liệu bản đồ và lộ trình: Google Maps Platform.',
+              'Dữ liệu bản đồ và lộ trình: Google Maps Platform.\n'
+              'App dùng Google Analytics để thống kê lượt sử dụng, '
+              'không gửi địa chỉ bạn nhập.',
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall,
             ),
