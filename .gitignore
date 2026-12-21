@@ -46,6 +46,7 @@ app.*.map.json
 
 # API key (không đưa lên git)
 env.json
+env.web.json
 
 # File APK/bản phát hành để gửi đi
 /dist/

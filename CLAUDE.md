@@ -4,6 +4,8 @@ App Flutter: nhập nhiều địa chỉ, giữ cố định điểm đầu và 
 
 ## Bối cảnh
 
+- Tác giả: Minh Giang (minhgiang0813@gmail.com), hiển thị ở mục "Giới thiệu" trong app và thẻ `<meta name="author">` của bản web.
+
 - Người dùng: cá nhân, bạn bè, người quen. Dùng để lên kế hoạch đi công tác và du lịch.
 - Tiêu chí tối ưu: thời gian di chuyển nhanh nhất. Không có ràng buộc khác (không khung giờ, không thứ tự bắt buộc).
 - Nền tảng: Android, iOS và web.
@@ -25,7 +27,7 @@ lib/
   src/
     app.dart                         MaterialApp, giữ TripProvider
     theme/app_theme.dart             AppColors (màu chung cho danh sách và marker) + ThemeData tối giản
-    configs/app_config.dart          API key (dart-define), ngôn ngữ, maxStops = 25
+    configs/app_config.dart          API key (dart-define), ngôn ngữ, maxStops = 25, tên app/phiên bản/tác giả
     models/route_point.dart          Một địa điểm: placeId, tên, địa chỉ, lat/lng
     models/place_suggestion.dart     Gợi ý từ Autocomplete
     models/optimized_route.dart      Kết quả Routes API: thứ tự điểm, chặng, tổng, polyline
@@ -42,12 +44,14 @@ lib/
     widgets/point_tile.dart          Thẻ một điểm dừng (số, tên, địa chỉ, xóa, tay kéo)
     widgets/endpoints_card.dart      Thẻ gộp điểm xuất phát/kết thúc + nút đổi chỗ
     widgets/route_badges.dart        Ký hiệu xuất phát/điểm dừng/kết thúc, đường chấm nối
+    widgets/about_sheet.dart         Bảng "Giới thiệu": tên app, phiên bản, tác giả, email (mailto)
     widgets/route_map.dart           Bản đồ: đường đi + marker đánh số, nút xem toàn bộ
     web/maps_loader*.dart            Bản web: chèn script Maps JavaScript API với key từ dart-define (import có điều kiện)
 test/trip_provider_test.dart
 test/routes_service_test.dart
 test/polyline_test.dart
 test/google_maps_link_test.dart
+test/app_config_test.dart        AppConfig.appVersion phải khớp version trong pubspec
 ```
 
 ## Quy ước
@@ -87,7 +91,7 @@ flutter run -d chrome --dart-define-from-file=env.json
 ## Phát hành APK (gửi người thân)
 
 - App id `com.lotrinhtoiuu.app`, tên hiển thị "Lộ trình tối ưu". Không đổi app id nữa (đổi là thành app khác, không cập nhật đè được).
-- Mỗi lần phát hành: tăng `version` trong pubspec (cả số sau dấu `+`), rồi `flutter build apk --release --dart-define-from-file=env.json`, chép `build/app/outputs/flutter-apk/app-release.apk` thành `dist/LoTrinhToiUu-<version>.apk` (`dist/` đã gitignore).
+- Mỗi lần phát hành: tăng `version` trong pubspec (cả số sau dấu `+`) và `AppConfig.appVersion` (test kiểm tra hai giá trị khớp nhau), rồi `flutter build apk --release --dart-define-from-file=env.json`, chép `build/app/outputs/flutter-apk/app-release.apk` thành `dist/LoTrinhToiUu-<version>.apk` (`dist/` đã gitignore).
 - Ký bằng `android/app/upload-keystore.jks` + mật khẩu trong `android/key.properties` (không commit). Phải sao lưu cả hai: mất là không phát hành được bản cập nhật cài đè. SHA-1 khóa release: `12:30:63:84:3E:2E:50:BF:BD:00:F9:8F:AB:A5:3E:3C:5E:02:CD:47`.
 - `lint { checkReleaseBuilds = false }` trong app/build.gradle.kts vì lint AGP 9.3 crash khi phân tích google_maps_flutter_android.
 - APK chứa key Places/Routes (từ env.json) và key Maps SDK: ai có file APK đều trích được. Giới hạn key theo API và đặt hạn mức trên Cloud Console.

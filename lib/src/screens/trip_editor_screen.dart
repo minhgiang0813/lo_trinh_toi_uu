@@ -6,6 +6,7 @@ import '../models/route_point.dart';
 import '../providers/trip_provider.dart';
 import '../services/routes_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/about_sheet.dart';
 import '../widgets/endpoints_card.dart';
 import '../widgets/point_tile.dart';
 import '../widgets/route_badges.dart';
@@ -73,7 +74,12 @@ class TripEditorScreen extends StatelessWidget {
             actions: [
               if (hasAnything)
                 TextButton(onPressed: trip.clear, child: const Text('Làm mới')),
-              const Gap(12),
+              IconButton(
+                tooltip: 'Giới thiệu',
+                onPressed: () => AboutSheet.show(context),
+                icon: const Icon(Icons.info_outline),
+              ),
+              const Gap(8),
             ],
           ),
           body: Center(

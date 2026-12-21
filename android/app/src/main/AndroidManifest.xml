@@ -31,6 +31,11 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- url_launcher: mở app email từ mục "Giới thiệu" -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
         <!-- url_launcher: mở liên kết Google Maps bằng app Google Maps/trình duyệt -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>

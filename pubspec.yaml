@@ -25,6 +25,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/icon/icon.png # hiển thị trong mục "Giới thiệu"
   fonts:
     # Be Vietnam Pro (SIL Open Font License, xem assets/fonts/OFL.txt)
     - family: BeVietnamPro

@@ -20,4 +20,14 @@ class AppConfig {
 
   /// Giới hạn điểm dừng trung gian khi Routes API tự sắp xếp thứ tự.
   static const int maxStops = 25;
+
+  /// Thông tin hiển thị ở mục "Giới thiệu".
+  static const String appName = 'Lộ trình tối ưu';
+
+  /// Phiên bản hiển thị: cập nhật cùng `version` trong pubspec.yaml
+  /// mỗi lần phát hành.
+  static const String appVersion = '1.0.0';
+
+  static const String authorName = 'Minh Giang';
+  static const String authorEmail = 'minhgiang0813@gmail.com';
 }
