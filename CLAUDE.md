@@ -49,6 +49,7 @@ lib/
     widgets/about_sheet.dart         Bảng "Giới thiệu": tên app, phiên bản, tác giả, email (mailto)
     widgets/route_map.dart           Bản đồ: đường đi + marker đánh số, nút xem toàn bộ
     web/maps_loader*.dart            Bản web: chèn script Maps JavaScript API với key từ dart-define (import có điều kiện)
+tool/make_icon.py                  Vẽ biểu tượng app pixel art, xuất assets/icon
 test/trip_provider_test.dart
 test/routes_service_test.dart
 test/polyline_test.dart
@@ -108,4 +109,4 @@ flutter run -d chrome --dart-define-from-file=env.json
 - `lint { checkReleaseBuilds = false }` trong app/build.gradle.kts vì lint AGP 9.3 crash khi phân tích google_maps_flutter_android.
 - APK chứa key Places/Routes (từ env.json) và key Maps SDK: ai có file APK đều trích được. Giới hạn key theo API và đặt hạn mức trên Cloud Console.
 - Máy Xiaomi của chủ dự án không cài qua USB được (chưa bật "Cài đặt qua USB"): `adb push` APK vào `/sdcard/Download` rồi cài tay. Trong Git Bash phải `export MSYS_NO_PATHCONV=1` trước lệnh adb có đường dẫn `/sdcard/...`.
-- Biểu tượng: sửa `assets/icon/*.svg`, xuất lại PNG 1024 (icon.png, icon_foreground.png trong vùng an toàn 61% ở giữa, icon_background.png), rồi `dart run flutter_launcher_icons`.
+- Biểu tượng: pixel art 8-bit (lưới 32x32) vẽ bằng `tool/make_icon.py` (Python thuần, không cần Pillow). Sửa script, chạy `python tool/make_icon.py` (sinh icon.png, icon_background.png = cảnh + xe, icon_foreground.png = ghim đỏ, cũng là icon đơn sắc, và các file .svg; script in khoảng cách để kiểm tra vùng an toàn adaptive icon), rồi `dart run flutter_launcher_icons`. Không sửa tay các PNG/SVG trong `assets/icon`.
